@@ -28,6 +28,7 @@
       <a href="#questions">Practice</a>
       <a href="#designer">Design</a>
       <a href="#mock">Mock</a>
+      <a href="#join" class="nav-cta">Get early access</a>
     </div>
   </nav>
 
@@ -36,11 +37,12 @@
     <span class="blob blob-blue hero-blob-2" aria-hidden="true"></span>
     <div class="hero-inner">
       <div class="hero-copy">
-        <h1 class="hero-title">Practice the interview loop with people in the same boat.</h1>
+        <p class="eyebrow">Data · Strategy · Product · Analytics</p>
+        <h1 class="hero-title">Prep interview with peers in the same boat</h1>
         <p class="hero-sub">
-          Cohorlo starts with realistic questions, timed scoring, and live peer rooms. Sign up with LinkedIn or email, tell us the role and companies you are preparing for, then spend the product on practice questions or practice rooms.
+          Cohorlo matches candidates by role, company target, and interview window, then turns that demand into realistic questions, timed scoring, and live peer rooms.
         </p>
-        <p class="hero-tag">Phase 0 stays honest: signup submits through Netlify Forms, while Practice, Design, and Mock show the working validation flow.</p>
+        <p class="hero-tag">Target-matched cohorts · Timed practice · Live mock rooms.</p>
       </div>
       <div id="join" class="join-card">
         <h2>Start with the right cohort</h2>
@@ -74,6 +76,23 @@
       </div>
     </div>
   </header>
+
+  <div class="marquee block-pink" aria-hidden="true">
+    <div class="marquee-track">
+      <span>A cohort prepping for your exact Stripe loop</span>
+      <span>Meta-style nested CTEs, practiced live</span>
+      <span>The mock you were going to ask a friend to run</span>
+      <span>A peer room for tonight's practice block</span>
+      <span>Airbnb-style cohort analyses</span>
+      <span>Product cases with a real stop condition</span>
+      <span>A cohort prepping for your exact Stripe loop</span>
+      <span>Meta-style nested CTEs, practiced live</span>
+      <span>The mock you were going to ask a friend to run</span>
+      <span>A peer room for tonight's practice block</span>
+      <span>Airbnb-style cohort analyses</span>
+      <span>Product cases with a real stop condition</span>
+    </div>
+  </div>
 
   <main>
     <section id="questions" class="block-cream feature-section">
@@ -173,81 +192,100 @@ accounts(id int, plan text, created_at timestamp)</textarea>
           <h2 class="section-title">Live interview rooms sorted by topic.</h2>
           <p class="lede">Pick SQL, product, or strategy rooms, then take the interviewee, interviewer, or observer seat. A room can start once 2+ people are present and at least one person takes the interviewer seat.</p>
         </div>
-        <div class="room-shell">
-          <aside class="room-sidebar">
-            <div class="room-status"><span class="live-dot"></span> Data Scientist queue · 6 waiting</div>
-            <p class="mini-label">Topic rooms</p>
-            <div class="seat-grid topic-grid">
-              <button class="chip chip-active" data-room-topic="all">All</button>
-              <button class="chip" data-room-topic="sql">SQL</button>
-              <button class="chip" data-room-topic="product">Product</button>
-              <button class="chip" data-room-topic="strategy">Strategy</button>
+        <div class="lobby-callout">
+          <div class="lobby-header">
+            <span class="lobby-pulse" aria-hidden="true"></span>
+            <h3 class="lobby-title">Drop into a live room right now</h3>
+            <span class="lobby-tag">C-Score >= 350</span>
+          </div>
+          <p class="lobby-sub">
+            Pick a queue. Get auto-matched in under 4 minutes with a peer at your score band.
+            Cohorlo loads a fresh question, one person interviews, one answers, then you swap.
+          </p>
+          <div class="lobby-queues">
+            <button class="lobby-queue">
+              <span class="lobby-q-role">Data Scientist</span>
+              <span class="lobby-q-meta"><span class="live-dot"></span> 9 waiting · ~2:14 wait</span>
+            </button>
+            <button class="lobby-queue">
+              <span class="lobby-q-role">Analytics Engineer</span>
+              <span class="lobby-q-meta"><span class="live-dot"></span> 4 waiting · ~4:30 wait</span>
+            </button>
+            <button class="lobby-queue">
+              <span class="lobby-q-role">Strategy / BizOps</span>
+              <span class="lobby-q-meta"><span class="live-dot"></span> 3 waiting · ~6:10 wait</span>
+            </button>
+            <button class="lobby-queue">
+              <span class="lobby-q-role">Product Analyst</span>
+              <span class="lobby-q-meta"><span class="live-dot"></span> 6 waiting · ~3:08 wait</span>
+            </button>
+          </div>
+          <p class="lobby-foot">Or scroll on to book a scheduled session with a verified mentor.</p>
+        </div>
+
+        <div class="grid grid-3">
+          <article class="mentor-card">
+            <div class="mentor-avatar mentor-avatar-1" aria-hidden="true"></div>
+            <p class="mentor-name">Maya R. <span class="verified" title="Employer-verified">✓</span></p>
+            <p class="mentor-role">Sr. Data Scientist · Stripe to FAANG</p>
+            <p class="mentor-specs">SQL · Product cases · Growth metrics</p>
+            <div class="mentor-stats">
+              <span>4.9 rating · 142 sessions</span>
+              <span class="mentor-score">Score 812</span>
             </div>
-            <p class="mini-label">Choose your seat</p>
-            <div class="seat-grid">
-              <button class="chip chip-active" data-seat="interviewee">Interviewee</button>
-              <button class="chip" data-seat="interviewer">Interviewer</button>
-              <button class="chip" data-seat="observer">Observer</button>
+            <p class="mentor-price">$120 / 45 min</p>
+            <button class="btn btn-primary btn-sm">Book</button>
+          </article>
+
+          <article class="mentor-card">
+            <div class="mentor-avatar mentor-avatar-2" aria-hidden="true"></div>
+            <p class="mentor-name">Quinn O. <span class="verified" title="Employer-verified">✓</span></p>
+            <p class="mentor-role">Principal Analyst · Airbnb</p>
+            <p class="mentor-specs">Window functions · Cohort analysis · Authoring</p>
+            <div class="mentor-stats">
+              <span>4.8 rating · 88 sessions</span>
+              <span class="mentor-score">Score 754</span>
             </div>
-            <p class="mini-label">Difficulty</p>
-            <div class="seat-grid">
-              <button class="chip" data-room-difficulty="Easy">Easy</button>
-              <button class="chip" data-room-difficulty="Medium">Medium</button>
-              <button class="chip" data-room-difficulty="Hard">Hard</button>
+            <p class="mentor-price">$95 / 45 min</p>
+            <button class="btn btn-primary btn-sm">Book</button>
+          </article>
+
+          <article class="mentor-card mentor-buddy">
+            <div class="mentor-avatar mentor-avatar-3" aria-hidden="true"></div>
+            <p class="mentor-name">Ben C.</p>
+            <p class="mentor-role">Analytics Eng · New-grad</p>
+            <p class="mentor-specs">SQL fundamentals · Peer-buddy only</p>
+            <div class="mentor-stats">
+              <span>4.6 rating · 18 sessions</span>
+              <span class="mentor-score">Score 487</span>
             </div>
-            <p class="mini-label">Live room links</p>
-            <div id="room-question-list" class="room-question-list" aria-label="Room questions"></div>
-            <p class="readiness" id="room-readiness"></p>
-            <div class="peer-card active">
-              <span class="avatar avatar-a"></span>
-              <div><strong>You</strong><small id="your-role">Interviewee</small></div>
-            </div>
-            <div class="peer-card">
-              <span class="avatar avatar-b"></span>
-              <div><strong>Rina P.</strong><small>Interviewer</small></div>
-            </div>
-            <div class="peer-card">
-              <span class="avatar avatar-c"></span>
-              <div><strong>Mateo V.</strong><small>Observer</small></div>
-            </div>
-            <button class="btn btn-ghost btn-sm" id="start-room-btn">Start live room</button>
-            <button class="btn btn-primary btn-sm" id="next-room-question-btn">New room question</button>
-          </aside>
-          <section class="room-main">
-            <div class="room-header">
-              <div>
-                <p class="mini-label">Live prompt</p>
-                <h3 id="room-question-title"></h3>
-                <p id="room-question-meta" class="room-meta"></p>
-              </div>
-              <div class="timer" id="room-timer">15:00</div>
-            </div>
-            <p id="room-question-prompt"></p>
-            <div class="room-answer-strip">
-              <span>Timed credit: 100 pts inside the clock</span>
-              <span>Late credit: 30 pts after the clock</span>
-            </div>
-            <textarea id="room-notes" class="sql-editor room-editor" spellcheck="false">-- Talk through your approach here.
-</textarea>
-          </section>
-          <aside class="room-chat">
-            <p class="mini-label">Room notes</p>
-            <div id="chat-log" class="chat-log"></div>
-            <div class="chat-actions">
-              <button class="chip" data-chat="Ask them to explain edge cases.">Edge cases</button>
-              <button class="chip" data-chat="Nice: they stated assumptions before writing SQL.">Good signal</button>
-              <button class="chip" data-chat="Follow-up: how would this change with late-arriving data?">Follow-up</button>
-            </div>
-          </aside>
+            <p class="mentor-price free">Free buddy</p>
+            <button class="btn btn-ghost btn-sm">Match</button>
+          </article>
+        </div>
+
+        <div class="pair-explainer">
+          <div class="explainer-item">
+            <span class="explainer-num">01</span>
+            <p><strong>Same queue.</strong> Candidates join by role, topic, score band, and interview window before the room opens.</p>
+          </div>
+          <div class="explainer-item">
+            <span class="explainer-num">02</span>
+            <p><strong>Mutual rating.</strong> Both sides rate the session so reliable peers and mentors rise over time.</p>
+          </div>
+          <div class="explainer-item">
+            <span class="explainer-num">03</span>
+            <p><strong>Drop-in or scheduled.</strong> Use a live room now, or book a mentor when you need a higher-signal session.</p>
+          </div>
         </div>
       </div>
     </section>
 
     <section id="about" class="block-mango about-section">
       <div class="container">
-        <p class="eyebrow">About Cohorlo</p>
-        <h2 class="section-title">The intro site content now lives here.</h2>
-        <p class="lede">Cohorlo matches candidates with a cohort targeting the same company, role, and interview window, plus mentors who have already cleared the loop.</p>
+        <p class="eyebrow">Why this exists</p>
+        <h2 class="section-title">Every prep site is only a sliver.</h2>
+        <p class="lede">Cohorlo keeps the prep loop in one place: realistic practice, peer rooms, verified mentors, and a portable proficiency signal for candidates targeting the same role and company window.</p>
         <div class="grid grid-2">
           <div class="card card-pink">
             <p class="card-eyebrow">The old way</p>
