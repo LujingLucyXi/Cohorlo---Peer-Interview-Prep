@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mock - Cohorlo</title>
+  <meta name="description" content="Run a Cohorlo mock interview room prototype." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <nav class="nav">
+    <a class='brand' href='/'><span class="brand-dot"></span><span class="brand-stack"><span class="brand-word">Cohorlo</span><span class="brand-tag">Mock Room</span></span></a>
+    <div class="nav-links"><a href='/practice'>Practice</a><a href='/design'>Design</a><a href='/mock'>Mock</a></div>
+  </nav>
+  <main>
+    <section id="mock" class="block-cream feature-section page-first">
+      <div class="container">
+        <div class="section-head lobby-section-head">
+          <p class="eyebrow">Live Room Lobby</p>
+          <h1 class="section-title">Pick a room, then join the conversation.</h1>
+          <p class="lede">Live rooms are open for observation. Waiting rooms show the start countdown and remaining practice spots before voice begins.</p>
+        </div>
+        <div class="mock-lobby-layout">
+          <div class="lobby-board" aria-label="Live room lobby">
+            <section class="lobby-group" aria-labelledby="currently-live-title">
+              <div class="lobby-group-head">
+                <div>
+                  <p class="eyebrow">Currently Live</p>
+                  <h2 id="currently-live-title">Enter as observer</h2>
+                </div>
+                <div class="lobby-group-actions">
+                  <label class="lobby-filter">
+                    <span>Filter</span>
+                    <select id="lobby-role-filter">
+                      <option value="all">All roles</option>
+                      <option value="data">Data</option>
+                      <option value="product">Product</option>
+                      <option value="strategy">Strategy</option>
+                      <option value="software">Software</option>
+                    </select>
+                  </label>
+                  <span class="lobby-count" id="live-room-count"><span class="live-dot"></span> 4 rooms</span>
+                </div>
+              </div>
+              <div id="live-room-list" class="lobby-room-grid" aria-label="Currently live rooms"></div>
+            </section>
+            <section class="lobby-group" aria-labelledby="waiting-rooms-title">
+              <div class="lobby-group-head">
+                <div>
+                  <p class="eyebrow">Waiting to Start</p>
+                  <h2 id="waiting-rooms-title">Countdown and spots</h2>
+                </div>
+                <span class="lobby-count" id="waiting-room-count">8 opening soon</span>
+              </div>
+              <div id="waiting-room-list" class="lobby-room-grid" aria-label="Waiting to start rooms"></div>
+            </section>
+          </div>
+          <aside class="schedule-panel" aria-labelledby="schedule-title">
+            <div class="schedule-panel-head">
+              <p class="eyebrow">Scheduled Mock Sessions</p>
+              <h2 id="schedule-title">Find your perfect Mock Buddy</h2>
+              <p>Book a paid mentor or a free peer pair for a quieter practice slot.</p>
+            </div>
+            <div class="schedule-filters" aria-label="Filter recommended pairs">
+              <label>
+                <span>Price</span>
+                <select id="schedule-price-filter">
+                  <option value="all">Any price</option>
+                  <option value="free">Free peer</option>
+                  <option value="paid">$25-$95 paid</option>
+                  <option value="premium">$100+ paid</option>
+                </select>
+              </label>
+              <label>
+                <span>Industry</span>
+                <select id="schedule-industry-filter">
+                  <option value="all">Any industry</option>
+                  <option value="data">Data</option>
+                  <option value="product">Product</option>
+                  <option value="strategy">Strategy</option>
+                  <option value="software">Software</option>
+                </select>
+              </label>
+            </div>
+            <div id="schedule-pair-list" class="schedule-pair-list" aria-live="polite"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="container footer-inner"><p class="footer-brand">Cohorlo Mock</p><div class="footer-links"><a href='/'>Home</a><a href='/practice'>Practice</a><a href='/design'>Design</a></div></div></footer>
+  <script src="/app.js"></script>
+</body>
+</html>
