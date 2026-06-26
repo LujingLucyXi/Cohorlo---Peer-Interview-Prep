@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mock - Cohorlo</title>
+  <meta name="description" content="Run a Cohorlo mock interview room prototype." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="nav">
+    <a href="index.html" class="brand"><span class="brand-dot"></span><span class="brand-stack"><span class="brand-word">Cohorlo</span><span class="brand-tag">Mock Room</span></span></a>
+    <div class="nav-links"><a href="practice.html">Practice</a><a href="design.html">Design</a><a href="mock.html">Mock</a></div>
+  </nav>
+  <main>
+    <section id="mock" class="block-cream feature-section page-first">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Mock</p>
+          <h1 class="section-title">Live interview rooms sorted by topic.</h1>
+          <p class="lede">Pick SQL, product, or strategy rooms, then take the interviewee, interviewer, or observer seat.</p>
+        </div>
+        <div class="room-shell">
+          <aside class="room-sidebar">
+            <div class="room-status"><span class="live-dot"></span> Data Scientist queue · 6 waiting</div>
+            <p class="mini-label">Topic rooms</p>
+            <div class="seat-grid topic-grid"><button class="chip chip-active" data-room-topic="all">All</button><button class="chip" data-room-topic="sql">SQL</button><button class="chip" data-room-topic="product">Product</button><button class="chip" data-room-topic="strategy">Strategy</button></div>
+            <p class="mini-label">Choose your seat</p>
+            <div class="seat-grid"><button class="chip chip-active" data-seat="interviewee">Interviewee</button><button class="chip" data-seat="interviewer">Interviewer</button><button class="chip" data-seat="observer">Observer</button></div>
+            <p class="mini-label">Difficulty</p>
+            <div class="seat-grid"><button class="chip" data-room-difficulty="Easy">Easy</button><button class="chip" data-room-difficulty="Medium">Medium</button><button class="chip" data-room-difficulty="Hard">Hard</button></div>
+            <p class="mini-label">Live room links</p>
+            <div id="room-question-list" class="room-question-list" aria-label="Room questions"></div>
+            <p class="readiness" id="room-readiness"></p>
+            <div class="peer-card active"><span class="avatar avatar-a"></span><div><strong>You</strong><small id="your-role">Interviewee</small></div></div>
+            <div class="peer-card"><span class="avatar avatar-b"></span><div><strong>Rina P.</strong><small>Interviewer</small></div></div>
+            <div class="peer-card"><span class="avatar avatar-c"></span><div><strong>Mateo V.</strong><small>Observer</small></div></div>
+            <button class="btn btn-ghost btn-sm" id="start-room-btn">Start live room</button>
+            <button class="btn btn-primary btn-sm" id="next-room-question-btn">New room question</button>
+          </aside>
+          <section class="room-main">
+            <div class="room-header">
+              <div><p class="mini-label">Live prompt</p><h2 id="room-question-title"></h2><p id="room-question-meta" class="room-meta"></p></div>
+              <div class="timer" id="room-timer">15:00</div>
+            </div>
+            <p id="room-question-prompt"></p>
+            <div class="room-answer-strip"><span>Timed credit: 100 pts inside the clock</span><span>Late credit: 30 pts after the clock</span></div>
+            <textarea id="room-notes" class="sql-editor room-editor" spellcheck="false">-- Talk through your approach here.
+</textarea>
+          </section>
+          <aside class="room-chat">
+            <p class="mini-label">Room notes</p>
+            <div id="chat-log" class="chat-log"></div>
+            <div class="chat-actions"><button class="chip" data-chat="Ask them to explain edge cases.">Edge cases</button><button class="chip" data-chat="Nice: they stated assumptions before writing SQL.">Good signal</button><button class="chip" data-chat="Follow-up: how would this change with late-arriving data?">Follow-up</button></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="container footer-inner"><p class="footer-brand">Cohorlo Mock</p><div class="footer-links"><a href="index.html">Home</a><a href="practice.html">Practice</a><a href="design.html">Design</a></div></div></footer>
+  <script src="app.js"></script>
+</body>
+</html>

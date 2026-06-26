@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Practice - Cohorlo</title>
+  <meta name="description" content="Practice Cohorlo company-style interview prompts with timed scoring." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="nav">
+    <a href="index.html" class="brand"><span class="brand-dot"></span><span class="brand-stack"><span class="brand-word">Cohorlo</span><span class="brand-tag">Practice Lab</span></span></a>
+    <div class="nav-links"><a href="practice.html">Practice</a><a href="design.html">Design</a><a href="mock.html">Mock</a></div>
+  </nav>
+  <main>
+    <section id="questions" class="block-cream feature-section page-first">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Practice</p>
+          <h1 class="section-title">Timed questions with point scoring.</h1>
+          <p class="lede">Work through SQL, product, and strategy prompts. Correct answers earn 100 points inside the timer and 30 points after time expires.</p>
+        </div>
+        <div class="question-shell">
+          <aside class="question-list" aria-label="Practice questions">
+            <div class="score-strip"><span id="question-count">100+ testable prompts</span><strong id="point-total">0 pts</strong></div>
+            <p class="mini-label">Question type</p>
+            <div class="toolbar" aria-label="Filter by question type">
+              <button class="chip chip-active" data-filter="all">All</button>
+              <button class="chip" data-filter="sql">SQL</button>
+              <button class="chip" data-filter="product">Product</button>
+              <button class="chip" data-filter="strategy">Strategy</button>
+            </div>
+            <p class="mini-label">Difficulty level</p>
+            <div class="toolbar" aria-label="Filter by difficulty level">
+              <button class="chip chip-active" data-difficulty-filter="all">All</button>
+              <button class="chip" data-difficulty-filter="Easy">Easy</button>
+              <button class="chip" data-difficulty-filter="Medium">Medium</button>
+              <button class="chip" data-difficulty-filter="Hard">Hard</button>
+            </div>
+            <div id="question-list"></div>
+            <button class="btn btn-ghost btn-sm question-more" id="show-more-questions" type="button">Show more questions</button>
+          </aside>
+          <article class="question-detail">
+            <div class="detail-topline">
+              <span id="question-style" class="pill">Stripe-style</span>
+              <span id="question-difficulty" class="pill pill-light">Medium</span>
+              <span id="solo-timer" class="pill pill-dark">12:00</span>
+            </div>
+            <h2 id="question-title">Revenue concentration by merchant</h2>
+            <p id="question-prompt"></p>
+            <div class="data-preview">
+              <div><p class="mini-label">Tables</p><pre id="question-schema"></pre></div>
+              <div><p class="mini-label">Expected answer shape</p><pre id="question-output"></pre></div>
+            </div>
+            <textarea id="answer-editor" class="sql-editor" spellcheck="false"></textarea>
+            <div class="lab-actions">
+              <button class="btn btn-ghost btn-sm" id="hint-btn">Show hint</button>
+              <button class="btn btn-primary btn-sm" id="check-answer-btn">Check answer</button>
+            </div>
+            <div class="judge-card" id="question-feedback" hidden></div>
+            <div class="answer-card" id="question-answer" hidden>
+              <p class="mini-label">Sample answer</p>
+              <pre id="question-answer-text"></pre>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="container footer-inner"><p class="footer-brand">Cohorlo Practice</p><div class="footer-links"><a href="index.html">Home</a><a href="design.html">Design</a><a href="mock.html">Mock</a></div></div></footer>
+  <script src="app.js"></script>
+</body>
+</html>
