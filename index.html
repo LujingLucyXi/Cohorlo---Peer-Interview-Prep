@@ -3,13 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cohorlo - Practice rooms for data interviews</title>
-  <meta name="description" content="Demo Cohorlo's practice bank, question designer, and peer practice room for data and strategy interview prep." />
+  <title>Cohorlo - Interview prep cohorts</title>
+  <meta name="description" content="Cohorlo helps data, analytics, strategy, and product candidates practice with target-matched cohorts, mock interviews, and proficiency feedback." />
   <meta name="theme-color" content="#FFB627" />
-  <meta property="og:title" content="Cohorlo - Practice rooms for data interviews" />
-  <meta property="og:description" content="Try a static demo of Cohorlo's question bank, authoring page, and peer practice room." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://cohorlo.tech" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -17,7 +13,7 @@
 </head>
 <body>
   <nav class="nav">
-    <a href="#top" class="brand">
+    <a class='brand' href='/'>
       <span class="brand-dot"></span>
       <span class="brand-stack">
         <span class="brand-word">Cohorlo</span>
@@ -25,27 +21,35 @@
       </span>
     </a>
     <div class="nav-links">
-      <a href="#questions">Practice</a>
-      <a href="#designer">Design</a>
-      <a href="#mock">Mock</a>
+      <a href='/practice'>Practice</a>
+      <a href='/design'>Design</a>
+      <a href='/mock'>Mock</a>
     </div>
   </nav>
 
-  <header id="top" class="hero block-mango">
+  <header class="hero block-mango">
     <span class="blob blob-pink hero-blob-1" aria-hidden="true"></span>
     <span class="blob blob-blue hero-blob-2" aria-hidden="true"></span>
     <div class="hero-inner">
       <div class="hero-copy">
-        <h1 class="hero-title">Practice the interview loop with people in the same boat.</h1>
-        <p class="hero-sub">
-          Cohorlo starts with realistic questions, timed scoring, and live peer rooms. Sign up with LinkedIn or email, tell us the role and companies you are preparing for, then spend the product on practice questions or practice rooms.
-        </p>
-        <p class="hero-tag">Phase 0 stays honest: signup submits through Netlify Forms, while Practice, Design, and Mock show the working validation flow.</p>
+        <p class="eyebrow">Target-matched interview prep</p>
+        <h1 class="hero-title">Stop <span class="title-crossout">doom-prepping</span>. Practice interviews with your industry peers.</h1>
+        <p class="hero-sub">Cohorlo matches data, analytics, strategy, and product candidates into lively peer cohorts for realistic practice, candid feedback, and sharper interview signals.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#join">Join the waitlist</a>
+          <a class='btn btn-ghost' href='/practice'>Preview Practice Lab</a>
+        </div>
+        <p class="hero-tag">Early rooms are grouped by interview type, target company, and practice preference.</p>
+        <div class="hub-actions hub-actions-secondary">
+          <a class='btn btn-primary' href='/practice'>Open Practice</a>
+          <a class='btn btn-ghost' href='/design'>Design a question</a>
+          <a class='btn btn-ghost' href='/mock'>Enter Mock</a>
+        </div>
       </div>
       <div id="join" class="join-card">
-        <h2>Start with the right cohort</h2>
-        <p>Tell us what loop you are preparing for so Cohorlo can shape the first rooms around real demand.</p>
-        <form class="join-form" id="join-form" name="cohorlo-waitlist" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <h2>Join the first cohort</h2>
+        <p>Share the role and companies you are preparing for. We use this to group the earliest practice rooms.</p>
+        <form class='join-form' id='join-form' method='POST' name='cohorlo-waitlist' data-netlify="true" netlify-honeypot="bot-field">
           <input type="hidden" name="form-name" value="cohorlo-waitlist" />
           <p class="bot-field" aria-hidden="true">
             <label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
@@ -70,226 +74,71 @@
           </select>
           <button type="submit" class="btn btn-primary">Reserve my spot</button>
         </form>
-        <p class="join-meta" id="join-meta">After signup, Cohorlo can group you into rooms by interview type, company target, and practice preference.</p>
+        <p class="join-meta" id="join-meta">Cohorlo groups early users by interview type, target company, and practice preference.</p>
       </div>
     </div>
   </header>
 
+  <section class="signal-banner" aria-label="Cohorlo practice signals">
+    <div class="signal-track">
+      <span>SQL cases</span>
+      <span>Product sense</span>
+      <span>Strategy drills</span>
+      <span>Mock rooms</span>
+      <span>Peer feedback</span>
+      <span>Private rating</span>
+      <span>Target company cohorts</span>
+      <span>Mentor matching</span>
+      <span>SQL cases</span>
+      <span>Product sense</span>
+      <span>Strategy drills</span>
+      <span>Mock rooms</span>
+      <span>Peer feedback</span>
+      <span>Private rating</span>
+      <span>Target company cohorts</span>
+      <span>Mentor matching</span>
+    </div>
+  </section>
+
   <main>
-    <section id="questions" class="block-cream feature-section">
+    <section class="block-cream feature-section">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Practice first</p>
-          <h2 class="section-title">Timed questions with point scoring.</h2>
-          <p class="lede">Work through 30+ tested SQL, product, and strategy prompts. Correct answers earn 100 points inside the timer and 30 points after time expires.</p>
+          <p class="eyebrow">Practice section</p>
+          <h2 class="section-title">Three ways to sharpen the loop.</h2>
+          <p class="lede">Move from solo reps to authored prompts and live mock rooms without losing the focus of a target-matched cohort.</p>
         </div>
-        <div class="question-shell">
-          <aside class="question-list" aria-label="Practice questions">
-            <div class="score-strip">
-              <span id="question-count">33 testable prompts</span>
-              <strong id="point-total">0 pts</strong>
-            </div>
-            <div class="toolbar">
-              <button class="chip chip-active" data-filter="all">All</button>
-              <button class="chip" data-filter="sql">SQL</button>
-              <button class="chip" data-filter="product">Product</button>
-              <button class="chip" data-filter="strategy">Strategy</button>
-            </div>
-            <div id="question-list"></div>
-          </aside>
-          <article class="question-detail">
-            <div class="detail-topline">
-              <span id="question-style" class="pill">Stripe-style</span>
-              <span id="question-difficulty" class="pill pill-light">Medium</span>
-              <span id="solo-timer" class="pill pill-dark">12:00</span>
-            </div>
-            <h3 id="question-title">Revenue concentration by merchant</h3>
-            <p id="question-prompt"></p>
-            <div class="data-preview">
-              <div>
-                <p class="mini-label">Tables</p>
-                <pre id="question-schema"></pre>
-              </div>
-              <div>
-                <p class="mini-label">Expected answer shape</p>
-                <pre id="question-output"></pre>
-              </div>
-            </div>
-            <textarea id="answer-editor" class="sql-editor" spellcheck="false"></textarea>
-            <div class="lab-actions">
-              <button class="btn btn-ghost btn-sm" id="hint-btn">Show hint</button>
-              <button class="btn btn-primary btn-sm" id="check-answer-btn">Check answer</button>
-            </div>
-            <div class="judge-card" id="question-feedback" hidden></div>
-          </article>
+        <div class="mvp-grid">
+          <a class='mvp-tile' href='/practice'>
+            <span>01</span>
+            <h3>Practice</h3>
+            <p>Filter company-style prompts, answer under a timer, get rubric feedback, and track points.</p>
+          </a>
+          <a class='mvp-tile mvp-tile-blue' href='/design'>
+            <span>02</span>
+            <h3>Design</h3>
+            <p>Draft a question, define the schema, tune rubric checks, and preview the candidate view.</p>
+          </a>
+          <a class='mvp-tile mvp-tile-pink' href='/mock'>
+            <span>03</span>
+            <h3>Mock</h3>
+            <p>Choose a seat, filter room prompts, load live room notes, and simulate interviewer feedback.</p>
+          </a>
         </div>
       </div>
     </section>
-
-    <section id="designer" class="block-blue feature-section">
-      <div class="container">
-        <div class="section-head section-head-light">
-          <p class="eyebrow eyebrow-light">Demo 2</p>
-          <h2 class="section-title section-title-light">One question design page.</h2>
-          <p class="lede lede-light">Authors can draft a realistic prompt, define tables, choose rubrics, and preview the candidate version before publishing.</p>
-        </div>
-        <div class="designer-grid">
-          <form class="designer-panel" id="designer-form">
-            <label>
-              Question title
-              <input id="design-title" value="Detect a sudden churn risk spike" />
-            </label>
-            <label>
-              Candidate prompt
-              <textarea id="design-prompt" rows="5">A subscription business wants to find accounts whose weekly product usage dropped by at least 40% compared with their previous four-week average. Return account_id, current_week_events, baseline_events, and drop_pct.</textarea>
-            </label>
-            <label>
-              Tables and columns
-              <textarea id="design-schema" rows="6">usage_events(account_id int, event_at timestamp, event_name text)
-accounts(id int, plan text, created_at timestamp)</textarea>
-            </label>
-            <div class="rubric-controls">
-              <label><input type="checkbox" checked data-rubric="Uses a four-week baseline" /> Four-week baseline</label>
-              <label><input type="checkbox" checked data-rubric="Calculates percentage drop safely" /> Safe percentage math</label>
-              <label><input type="checkbox" checked data-rubric="Returns only accounts crossing the threshold" /> Threshold filter</label>
-            </div>
-            <button class="btn btn-primary btn-sm" type="submit">Update preview</button>
-          </form>
-          <aside class="designer-preview">
-            <p class="mini-label">Candidate Preview</p>
-            <h3 id="preview-title"></h3>
-            <p id="preview-prompt"></p>
-            <pre id="preview-schema"></pre>
-            <div id="preview-rubric" class="rubric-list"></div>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <section id="mock" class="block-cream feature-section">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Mock rooms</p>
-          <h2 class="section-title">Live interview rooms sorted by topic.</h2>
-          <p class="lede">Pick SQL, product, or strategy rooms, then take the interviewee, interviewer, or observer seat. A room can start once 2+ people are present and at least one person takes the interviewer seat.</p>
-        </div>
-        <div class="room-shell">
-          <aside class="room-sidebar">
-            <div class="room-status"><span class="live-dot"></span> Data Scientist queue · 6 waiting</div>
-            <p class="mini-label">Topic rooms</p>
-            <div class="seat-grid topic-grid">
-              <button class="chip chip-active" data-room-topic="all">All</button>
-              <button class="chip" data-room-topic="sql">SQL</button>
-              <button class="chip" data-room-topic="product">Product</button>
-              <button class="chip" data-room-topic="strategy">Strategy</button>
-            </div>
-            <p class="mini-label">Choose your seat</p>
-            <div class="seat-grid">
-              <button class="chip chip-active" data-seat="interviewee">Interviewee</button>
-              <button class="chip" data-seat="interviewer">Interviewer</button>
-              <button class="chip" data-seat="observer">Observer</button>
-            </div>
-            <p class="mini-label">Difficulty</p>
-            <div class="seat-grid">
-              <button class="chip" data-room-difficulty="Easy">Easy</button>
-              <button class="chip" data-room-difficulty="Medium">Medium</button>
-              <button class="chip" data-room-difficulty="Hard">Hard</button>
-            </div>
-            <p class="mini-label">Live room links</p>
-            <div id="room-question-list" class="room-question-list" aria-label="Room questions"></div>
-            <p class="readiness" id="room-readiness"></p>
-            <div class="peer-card active">
-              <span class="avatar avatar-a"></span>
-              <div><strong>You</strong><small id="your-role">Interviewee</small></div>
-            </div>
-            <div class="peer-card">
-              <span class="avatar avatar-b"></span>
-              <div><strong>Rina P.</strong><small>Interviewer</small></div>
-            </div>
-            <div class="peer-card">
-              <span class="avatar avatar-c"></span>
-              <div><strong>Mateo V.</strong><small>Observer</small></div>
-            </div>
-            <button class="btn btn-ghost btn-sm" id="start-room-btn">Start live room</button>
-            <button class="btn btn-primary btn-sm" id="next-room-question-btn">New room question</button>
-          </aside>
-          <section class="room-main">
-            <div class="room-header">
-              <div>
-                <p class="mini-label">Live prompt</p>
-                <h3 id="room-question-title"></h3>
-                <p id="room-question-meta" class="room-meta"></p>
-              </div>
-              <div class="timer" id="room-timer">15:00</div>
-            </div>
-            <p id="room-question-prompt"></p>
-            <div class="room-answer-strip">
-              <span>Timed credit: 100 pts inside the clock</span>
-              <span>Late credit: 30 pts after the clock</span>
-            </div>
-            <textarea id="room-notes" class="sql-editor room-editor" spellcheck="false">-- Talk through your approach here.
-</textarea>
-          </section>
-          <aside class="room-chat">
-            <p class="mini-label">Room notes</p>
-            <div id="chat-log" class="chat-log"></div>
-            <div class="chat-actions">
-              <button class="chip" data-chat="Ask them to explain edge cases.">Edge cases</button>
-              <button class="chip" data-chat="Nice: they stated assumptions before writing SQL.">Good signal</button>
-              <button class="chip" data-chat="Follow-up: how would this change with late-arriving data?">Follow-up</button>
-            </div>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <section id="about" class="block-mango about-section">
-      <div class="container">
-        <p class="eyebrow">About Cohorlo</p>
-        <h2 class="section-title">The intro site content now lives here.</h2>
-        <p class="lede">Cohorlo matches candidates with a cohort targeting the same company, role, and interview window, plus mentors who have already cleared the loop.</p>
-        <div class="grid grid-2">
-          <div class="card card-pink">
-            <p class="card-eyebrow">The old way</p>
-            <ul class="bad">
-              <li>Grind a fixed bank that has not been refreshed in months</li>
-              <li>Run pair sessions with strangers you cannot vet</li>
-              <li>Pay high hourly rates without employer-verification signal</li>
-              <li>Carry no portable proof that your prep is improving</li>
-            </ul>
-          </div>
-          <div class="card card-mango">
-            <p class="card-eyebrow">The Cohorlo way</p>
-            <ul class="good">
-              <li>Community-authored questions in real company styles</li>
-              <li>Judging that checks correctness, efficiency, and reasoning</li>
-              <li>Verified mentors from the loops candidates are chasing</li>
-              <li>One proficiency rating that follows the whole prep loop</li>
-            </ul>
-          </div>
-        </div>
-        <div class="rating-grid">
-          <div class="rating-tile"><p class="rating-pillar">Solve skill</p><p class="rating-weight">40%</p><p class="rating-detail">First-time pass rate, efficiency tier, and difficulty-weighted volume.</p></div>
-          <div class="rating-tile"><p class="rating-pillar">Authoring value</p><p class="rating-weight">20%</p><p class="rating-detail">Adoption count of authored questions and reviewer quality rating.</p></div>
-          <div class="rating-tile"><p class="rating-pillar">Mentor reputation</p><p class="rating-weight">30%</p><p class="rating-detail">Bayesian-shrunk feedback from hosted sessions.</p></div>
-          <div class="rating-tile"><p class="rating-pillar">Reliability</p><p class="rating-weight">10%</p><p class="rating-detail">No-shows, cancellations, and response time.</p></div>
-        </div>
-      </div>
-    </section>
-
   </main>
 
   <footer class="footer">
     <div class="container footer-inner">
       <div>
         <p class="footer-brand">Cohorlo</p>
-        <p class="footer-small">A Glomere Lab Product · Seattle, WA</p>
+        <p class="footer-small">Interview prep cohorts for data, analytics, strategy, and product roles.</p>
       </div>
       <div class="footer-links">
-        <a href="#questions">Questions</a>
-        <a href="#designer">Design</a>
-        <a href="#mock">Mock</a>
-        <a href="#about">About</a>
+        <a href='/practice'>Practice</a>
+        <a href='/design'>Design</a>
+        <a href='/mock'>Mock</a>
       </div>
     </div>
   </footer>

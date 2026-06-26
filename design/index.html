@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design - Cohorlo</title>
+  <meta name="description" content="Design Cohorlo interview questions with schema and rubric previews." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <nav class="nav">
+    <a class='brand' href='/'><span class="brand-dot"></span><span class="brand-stack"><span class="brand-word">Cohorlo</span><span class="brand-tag">Question Design</span></span></a>
+    <div class="nav-links"><a href='/practice'>Practice</a><a href='/design'>Design</a><a href='/mock'>Mock</a></div>
+  </nav>
+  <main>
+    <section id="designer" class="block-blue feature-section page-first">
+      <div class="container">
+        <div class="section-head section-head-light">
+          <p class="eyebrow eyebrow-light">Design</p>
+          <h1 class="section-title section-title-light">Build a company-style prompt.</h1>
+          <p class="lede lede-light">Authors can draft a realistic prompt, define tables, choose rubrics, and preview the candidate version before publishing.</p>
+        </div>
+        <div class="designer-grid">
+          <form class="designer-panel" id="designer-form">
+            <label>Question title<input id="design-title" value="Detect a sudden churn risk spike" /></label>
+            <label>Candidate prompt<textarea id="design-prompt" rows="5">A subscription business wants to find accounts whose weekly product usage dropped by at least 40% compared with their previous four-week average. Return account_id, current_week_events, baseline_events, and drop_pct.</textarea></label>
+            <label>Tables and columns<textarea id="design-schema" rows="6">usage_events(account_id int, event_at timestamp, event_name text)
+accounts(id int, plan text, created_at timestamp)</textarea></label>
+            <div class="rubric-controls">
+              <label><input type="checkbox" checked data-rubric="Uses a four-week baseline" /> Four-week baseline</label>
+              <label><input type="checkbox" checked data-rubric="Calculates percentage drop safely" /> Safe percentage math</label>
+              <label><input type="checkbox" checked data-rubric="Returns only accounts crossing the threshold" /> Threshold filter</label>
+            </div>
+            <button class="btn btn-primary btn-sm" type="submit">Update preview</button>
+          </form>
+          <aside class="designer-preview">
+            <p class="mini-label">Candidate Preview</p>
+            <h2 id="preview-title"></h2>
+            <p id="preview-prompt"></p>
+            <pre id="preview-schema"></pre>
+            <div id="preview-rubric" class="rubric-list"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="container footer-inner"><p class="footer-brand">Cohorlo Design</p><div class="footer-links"><a href='/'>Home</a><a href='/practice'>Practice</a><a href='/mock'>Mock</a></div></div></footer>
+  <script src="/app.js"></script>
+</body>
+</html>
