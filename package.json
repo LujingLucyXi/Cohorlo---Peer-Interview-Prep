@@ -1,0 +1,9 @@
+{
+  "name": "cohorlo-v0",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Static Netlify V0 for Cohorlo early access and product validation.",
+  "scripts": {
+    "dev": "netlify dev --port 8889"
+  }
+}
