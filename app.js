@@ -163,6 +163,7 @@
   });
 
   function renderRoomQuestion() {
+    if (!document.getElementById("room-question-title")) return;
     const filtered = getRoomQuestions();
     const question = filtered[roomQuestion % filtered.length].question;
     document.getElementById("room-question-title").textContent = question.title;
@@ -208,18 +209,24 @@
     });
   });
 
-  document.getElementById("start-room-btn").addEventListener("click", () => {
-    addChat("Room", "Live room started with 3 people: one interviewer, one interviewee, and one observer.");
-    roomRemaining = 15 * 60;
-    renderRoomTimer();
-  });
+  const startRoomBtn = document.getElementById("start-room-btn");
+  if (startRoomBtn) {
+    startRoomBtn.addEventListener("click", () => {
+      addChat("Room", "Live room started with 3 people: one interviewer, one interviewee, and one observer.");
+      roomRemaining = 15 * 60;
+      renderRoomTimer();
+    });
+  }
 
-  document.getElementById("next-room-question-btn").addEventListener("click", () => {
-    roomQuestion += 1;
-    roomRemaining = 15 * 60;
-    renderRoomTimer();
-    renderRoomQuestion();
-  });
+  const nextRoomQuestionBtn = document.getElementById("next-room-question-btn");
+  if (nextRoomQuestionBtn) {
+    nextRoomQuestionBtn.addEventListener("click", () => {
+      roomQuestion += 1;
+      roomRemaining = 15 * 60;
+      renderRoomTimer();
+      renderRoomQuestion();
+    });
+  }
 
   document.querySelectorAll("[data-room-difficulty]").forEach((button) => {
     button.addEventListener("click", () => {
@@ -242,14 +249,17 @@
     });
   });
 
-  document.getElementById("room-question-list").addEventListener("click", (event) => {
-    const button = event.target.closest("[data-room-question]");
-    if (!button) return;
-    roomQuestion = Number(button.dataset.roomQuestion);
-    roomRemaining = 15 * 60;
-    renderRoomTimer();
-    renderRoomQuestion();
-  });
+  const roomQuestionList = document.getElementById("room-question-list");
+  if (roomQuestionList) {
+    roomQuestionList.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-room-question]");
+      if (!button) return;
+      roomQuestion = Number(button.dataset.roomQuestion);
+      roomRemaining = 15 * 60;
+      renderRoomTimer();
+      renderRoomQuestion();
+    });
+  }
 
   document.querySelectorAll("[data-chat]").forEach((button) => {
     button.addEventListener("click", () => addChat("Interviewer", button.dataset.chat));
@@ -257,6 +267,7 @@
 
   function updateRoomReadiness() {
     const status = document.getElementById("room-readiness");
+    if (!status) return;
     status.textContent = selectedSeat === "interviewer"
       ? "Ready: 3 people waiting, interviewer seat filled."
       : "Waiting: a live room needs 2+ people and at least one interviewer.";
@@ -264,6 +275,7 @@
 
   function addChat(name, text) {
     const log = document.getElementById("chat-log");
+    if (!log) return;
     const message = document.createElement("div");
     message.className = "chat-message";
     message.innerHTML = `<strong>${escapeHtml(name)}</strong>${escapeHtml(text)}`;
@@ -276,7 +288,8 @@
   }
 
   function renderRoomTimer() {
-    document.getElementById("room-timer").textContent = formatTime(roomRemaining);
+    const timer = document.getElementById("room-timer");
+    if (timer) timer.textContent = formatTime(roomRemaining);
   }
 
   function formatTime(seconds) {
@@ -338,6 +351,13 @@
     const roomLink = document.querySelector(".footer-links a[href='#mock']");
     if (roomLink) roomLink.textContent = "Room unlocked";
   }
+
+  document.querySelectorAll(".lobby-queue").forEach((button) => {
+    button.addEventListener("click", () => {
+      const role = button.querySelector(".lobby-q-role").textContent;
+      flash(`Joined the ${role} queue. Demo room matching ships after waitlist validation.`);
+    });
+  });
 
   function flash(message) {
     const note = document.createElement("div");
