@@ -1,0 +1,33 @@
+{
+  "id": "001-top-users-90d",
+  "title": "Top 3 users by 90-day revenue",
+  "difficulty": "medium",
+  "topic_tags": ["joins", "aggregation", "date-filter", "tie-break"],
+  "company_style_tag": "stripe",
+  "author": "Cohorlo seed",
+  "prompt_markdown": "Return the top 3 users by total revenue over the last 90 days. Tie-break alphabetically by name.\n\nColumns: name, revenue_cents, order_count.",
+  "tables": [
+    {
+      "name": "orders",
+      "columns": [
+        { "name": "id", "type": "int PK" },
+        { "name": "user_id", "type": "int FK" },
+        { "name": "amount_cents", "type": "int" },
+        { "name": "created_at", "type": "timestamp" }
+      ]
+    },
+    {
+      "name": "users",
+      "columns": [
+        { "name": "id", "type": "int PK" },
+        { "name": "name", "type": "text" },
+        { "name": "signed_up_at", "type": "timestamp" }
+      ]
+    }
+  ],
+  "schema_sql": "CREATE TABLE users (\n  id int PRIMARY KEY,\n  name text NOT NULL,\n  signed_up_at timestamp NOT NULL\n);\nCREATE TABLE orders (\n  id int PRIMARY KEY,\n  user_id int NOT NULL REFERENCES users(id),\n  amount_cents int NOT NULL,\n  created_at timestamp NOT NULL\n);",
+  "seed_sql": "INSERT INTO users (id, name, signed_up_at) VALUES\n  (1, 'Alice',  NOW() - INTERVAL '200 days'),\n  (2, 'Bob',    NOW() - INTERVAL '180 days'),\n  (3, 'Carla',  NOW() - INTERVAL '160 days'),\n  (4, 'Dan',    NOW() - INTERVAL '150 days'),\n  (5, 'Eve',    NOW() - INTERVAL '100 days');\n\nINSERT INTO orders (id, user_id, amount_cents, created_at) VALUES\n  -- Alice: 45,000 within 90d\n  (1, 1, 20000, NOW() - INTERVAL '10 days'),\n  (2, 1, 15000, NOW() - INTERVAL '30 days'),\n  (3, 1, 10000, NOW() - INTERVAL '60 days'),\n  -- Bob: 80,000 within 90d\n  (4, 2, 50000, NOW() - INTERVAL '5 days'),\n  (5, 2, 30000, NOW() - INTERVAL '40 days'),\n  -- Carla: 60,000 within 90d\n  (6, 3, 60000, NOW() - INTERVAL '20 days'),\n  -- Dan: 45,000 within 90d (ties with Alice — alphabetical tiebreak sends Alice ahead)\n  (7, 4, 15000, NOW() - INTERVAL '15 days'),\n  (8, 4, 10000, NOW() - INTERVAL '35 days'),\n  (9, 4, 12000, NOW() - INTERVAL '55 days'),\n  (10, 4, 8000, NOW() - INTERVAL '75 days'),\n  -- Eve: outside 90d (should be excluded)\n  (11, 5, 100000, NOW() - INTERVAL '120 days');",
+  "starter_sql": "SELECT u.name,\n       SUM(o.amount_cents) AS revenue_cents,\n       COUNT(*)            AS order_count\nFROM orders o\nJOIN users u ON u.id = o.user_id\nWHERE o.created_at >= NOW() - INTERVAL '90 days'\nGROUP BY u.name\nORDER BY revenue_cents DESC, u.name ASC\nLIMIT 3;",
+  "canonical_sql": "WITH recent_orders AS (\n  SELECT user_id, amount_cents\n  FROM orders\n  WHERE created_at >= NOW() - INTERVAL '90 days'\n)\nSELECT u.name,\n       SUM(r.amount_cents) AS revenue_cents,\n       COUNT(*)            AS order_count\nFROM recent_orders r\nJOIN users u ON u.id = r.user_id\nGROUP BY u.name\nORDER BY revenue_cents DESC, u.name ASC\nLIMIT 3;",
+  "canonical_rationale_markdown": "Filtering before the join (via CTE) shrinks the working set early — meaningful on tables with millions of rows. Functionally equivalent to a WHERE-after-join on small data, but consistently faster at scale, and the CTE telegraphs intent for the next reviewer."
+}

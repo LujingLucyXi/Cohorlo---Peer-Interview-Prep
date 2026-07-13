@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cohorlo Lab — Real SQL practice, in your browser</title>
+  <meta name="description" content="The real Cohorlo Practice Lab. Postgres runs in your browser via WASM. Correctness is graded by result-set diff against the canonical solution." />
+  <meta name="theme-color" content="#FFB627" />
+  <meta property="og:title" content="Cohorlo Lab — Real SQL practice, in your browser" />
+  <meta property="og:description" content="The real Cohorlo Practice Lab. Postgres runs in your browser via WASM." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://cohorlo.tech/lab" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Lab-specific tweaks that layer on top of the shared design system. */
+    .lab-banner {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px; border-radius: 999px;
+      background: #FFF7E6; color: #1A1A2E;
+      font-size: 12px; font-weight: 600;
+      border: 1px solid rgba(26,26,46,0.12);
+    }
+    .lab-banner .live-dot { background: #2A8B5F; }
+    .lab-shell {
+      display: grid; grid-template-columns: 1fr 1.1fr; gap: 24px;
+      margin-top: 24px;
+    }
+    @media (max-width: 900px) { .lab-shell { grid-template-columns: 1fr; } }
+    .lab-side, .lab-main {
+      background: #FFFFFF; border-radius: 16px; padding: 20px;
+      border: 1px solid rgba(26,26,46,0.08);
+    }
+    .lab-side pre, .lab-main pre {
+      background: #F6F1E6; padding: 12px; border-radius: 10px;
+      font-family: "JetBrains Mono", monospace; font-size: 12px;
+      overflow-x: auto; margin: 4px 0 12px;
+    }
+    .lab-tables { display: grid; gap: 8px; }
+    .lab-table-card {
+      background: #FFFDF8; border: 1px solid rgba(26,26,46,0.08);
+      border-radius: 10px; padding: 12px;
+    }
+    .lab-table-card strong { font-family: "JetBrains Mono", monospace; font-size: 13px; }
+    .lab-col-row {
+      display: flex; justify-content: space-between; gap: 12px;
+      font-family: "JetBrains Mono", monospace; font-size: 12px;
+      padding: 3px 0; color: #2A2A3A;
+    }
+    .lab-col-row .ttype { color: #7A7290; }
+    .result-table {
+      width: 100%; border-collapse: collapse; margin-top: 8px;
+      font-family: "JetBrains Mono", monospace; font-size: 12px;
+    }
+    .result-table th, .result-table td {
+      text-align: left; padding: 6px 10px;
+      border-bottom: 1px solid rgba(26,26,46,0.08);
+    }
+    .result-table th { background: #F6F1E6; }
+    .result-empty { color: #7A7290; font-size: 13px; padding: 8px 0; }
+    .status-line { font-size: 12px; color: #7A7290; margin: 4px 0 0; }
+    .lab-meta-row {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px;
+    }
+    .lab-boot { font-size: 12px; color: #7A7290; margin-top: 8px; }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <a href="index.html#top" class="brand">
+      <span class="brand-dot"></span>
+      <span class="brand-stack">
+        <span class="brand-word">Cohorlo</span>
+        <span class="brand-tag">Practice Lab</span>
+      </span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html#top">← Back to landing</a>
+      <a href="index.html#join" class="nav-cta">Get early access →</a>
+    </div>
+  </nav>
+
+  <header class="hero block-mango">
+    <span class="blob blob-pink hero-blob-1" aria-hidden="true"></span>
+    <span class="blob blob-blue hero-blob-2" aria-hidden="true"></span>
+    <div class="hero-inner">
+      <span class="lab-banner">
+        <span class="live-dot" aria-hidden="true"></span>
+        Real Postgres runs in your browser — no server, no signup.
+      </span>
+      <h1 class="hero-title" style="margin-top: 16px;">The Practice Lab is real.</h1>
+      <p class="hero-sub">
+        Everything else on the landing page is a Phase 0 mock. This one isn't. Postgres is compiled to WebAssembly and runs locally.
+        Submit is graded by executing the canonical solution in a parallel sandbox and diffing the two result sets.
+      </p>
+      <p class="hero-tag" id="boot-status">Booting the in-browser Postgres sandbox…</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="block-cream feature-section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Question 001 — Stripe-style</p>
+          <h2 class="section-title" id="q-title">Top 3 users by 90-day revenue</h2>
+          <div class="lab-meta-row" id="q-tags">
+            <span class="pill" id="q-style">Stripe-style</span>
+            <span class="pill pill-light" id="q-difficulty">Medium</span>
+          </div>
+        </div>
+
+        <div class="lab-shell">
+
+          <!-- LEFT: prompt + schema (read-only for Preset mode) -->
+          <aside class="lab-side">
+            <p class="mini-label">Prompt</p>
+            <p id="q-prompt" style="white-space: pre-wrap;"></p>
+
+            <p class="mini-label">Tables</p>
+            <div class="lab-tables" id="q-tables"></div>
+
+            <p class="mini-label" style="margin-top: 16px;">Seed data</p>
+            <pre id="q-seed" aria-label="Seed insert SQL"></pre>
+          </aside>
+
+          <!-- RIGHT: editor + Run/Submit + verdict -->
+          <div class="lab-main">
+            <p class="mini-label">Your SQL</p>
+            <textarea id="sql-editor" class="sql-editor" spellcheck="false" rows="14"></textarea>
+
+            <div class="lab-actions">
+              <button class="btn btn-ghost btn-sm" id="run-btn">▶ Run</button>
+              <button class="btn btn-primary btn-sm" id="submit-btn">✦ Submit</button>
+            </div>
+            <p class="status-line" id="status-line">Ready when the sandbox finishes booting.</p>
+
+            <div id="run-result" hidden>
+              <p class="mini-label" style="margin-top: 16px;">Your query returned</p>
+              <div id="run-result-body"></div>
+            </div>
+
+            <div class="judge-card" id="judge-card" hidden>
+              <div class="judge-head">
+                <span class="judge-verdict" id="judge-verdict"></span>
+                <span class="judge-score" id="judge-score"></span>
+              </div>
+              <div class="judge-row">
+                <span class="judge-key">Efficiency</span>
+                <span class="judge-val" id="judge-eff">— (ships with Step 2 · Netlify Function → Claude)</span>
+              </div>
+              <div class="judge-row">
+                <span class="judge-key">Runtime</span>
+                <span class="judge-val" id="judge-runtime"></span>
+              </div>
+              <ul class="judge-notes" id="judge-notes"></ul>
+              <button class="btn btn-ghost btn-sm" id="reveal-btn">Reveal optimal solution →</button>
+              <pre class="optimal" id="optimal" hidden></pre>
+              <p class="optimal-why" id="optimal-why" hidden></p>
+            </div>
+          </div>
+        </div>
+
+        <p class="lab-boot">
+          Sandbox: <a href="https://github.com/electric-sql/pglite" target="_blank" rel="noopener">PGlite</a>
+          (Postgres compiled to WebAssembly), ~3 MB, boots once per page load. Every Run and Submit gets a fresh copy of the schema and seed data —
+          no state leaks between attempts. Query budget: 5 seconds, enforced client-side.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">Cohorlo</p>
+        <p class="footer-small">A Glomere Lab Product · Seattle, WA</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html#top">Landing</a>
+        <a href="index.html#join">Get early access</a>
+        <a href="https://glomere.tech" target="_blank" rel="noopener">Glomere ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="lab.js"></script>
+</body>
+</html>
